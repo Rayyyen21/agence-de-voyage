@@ -1,4 +1,4 @@
-
+```html
 <section class="voyages-page">
 
   <div class="voyages-hero">
@@ -44,12 +44,11 @@
 
       @for (voyage of voyages; track voyage.id) {
 
-<article
-  class="voyage-card"
-  *ngFor="let voyage of voyages"
-  [routerLink]="['/voyages', voyage.id]"
-  style="cursor: pointer;"
->
+        <article
+          class="voyage-card"
+          [routerLink]="['/voyages', voyage.id]"
+          style="cursor: pointer;"
+        >
           <div class="voyage-image">
             <img
               [src]="voyage.destination.image"
@@ -96,7 +95,6 @@
             </div>
 
           </div>
-
         </article>
 
       }
@@ -112,3 +110,4 @@
   </div>
 
 </section>
+```
