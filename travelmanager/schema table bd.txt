@@ -1,0 +1,23 @@
+Table CLIENT
+
+Informations des utilisateurs
+
+id, nom, prenom, email, motDePasse
+
+Table DESTINATION
+
+Informations sur les destinations
+
+id, pays, ville, description, image
+
+Table VOYAGE
+
+Les offres proposées par l'agence
+
+id, titre, prix, dateDepart, dateRetour, placesDisponibles, destination_id
+
+Table RESERVATION
+
+Les réservations des clients
+
+id, dateReservation, nombrePersonnes, statut, client_id, voyage_id

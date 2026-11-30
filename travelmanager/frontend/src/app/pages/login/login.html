@@ -1,0 +1,93 @@
+<section class="login-page">
+
+  <div class="login-image">
+    <div class="image-overlay"></div>
+
+    <div class="image-content">
+      <span>TRAVELMANAGER JOURNEYS</span>
+
+      <h1>Your next<br>adventure<br><em>starts here.</em></h1>
+
+      <p>
+        The world is full of remarkable places.
+        Sign in and continue discovering them.
+      </p>
+
+      <div class="image-caption">
+        <span>DISCOVER · EXPLORE · EXPERIENCE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-form-side">
+
+    <div class="login-form-container">
+
+      <span class="section-label">WELCOME BACK</span>
+
+      <h2>Sign in to your account.</h2>
+
+      <p class="form-description">
+        Enter your details to access your TravelManager account.
+      </p>
+
+      
+<form (ngSubmit)="onLogin()" #loginForm="ngForm">
+
+  <div class="form-group">
+    <label for="email">Email address</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      class="form-control"
+      placeholder="example@email.com"
+      [(ngModel)]="email"
+      required
+      email
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      class="form-control"
+      placeholder="Enter your password"
+      [(ngModel)]="motDePasse"
+      required
+    >
+  </div>
+
+  @if (errorMessage) {
+    <p class="form-error">{{ errorMessage }}</p>
+  }
+
+  <button
+    type="submit"
+    class="login-button"
+    [disabled]="loginForm.invalid || loading"
+  >
+    {{ loading ? 'Signing in...' : 'Sign in' }}
+    <span>↗</span>
+  </button>
+
+</form>
+
+
+      <div class="register-prompt">
+        Don't have an account?
+        <a routerLink="/register">Create an account</a>
+      </div>
+
+      <div class="back-home">
+        <a routerLink="/">← Back to homepage</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap');
+:host{display:block;background:#f5f1e9;color:#142b43;min-height:70vh;font-family:'DM Sans',sans-serif}
+.page-hero{padding:75px max(7%,calc((100% - 1120px)/2));background:#142b43;color:#fff}
+.eyebrow{display:block;color:#b58a61;font-size:11px;letter-spacing:2px;font-weight:600;margin-bottom:12px}
+.page-hero h1,.reservation-card h2,.empty-state h2{font:500 48px 'Cormorant Garamond',serif;margin:0 0 12px}
+.page-hero h1 em{color:#d8cbb8}.page-hero p{color:#e3ded6;margin:0}
+.content-wrap{max-width:1120px;margin:auto;padding:55px 24px 90px}
+.reservation-list{display:grid;gap:18px}.reservation-card{background:#fff;border:1px solid #e6dfd4;padding:28px}
+.reservation-main{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.reservation-card h2{font-size:32px;margin:0 0 5px}.reservation-card p{color:#747a80;margin:0}
+.status{background:#e7f1e9;color:#28734d;padding:8px 12px;font-size:11px;letter-spacing:1px}
+.status.cancelled{background:#f5e8e5;color:#a33d35}
+.reservation-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;border-top:1px solid #eee8df;margin-top:25px;padding-top:20px}
+.reservation-meta small{display:block;color:#9a8068;font-size:10px;letter-spacing:1px;margin-bottom:7px}
+.reservation-meta strong{font-size:14px;font-weight:500}
+.reservation-actions{display:flex;justify-content:flex-end;margin-top:20px}
+.cancel-btn{background:transparent;border:1px solid #a33d35;color:#a33d35;padding:11px 17px;cursor:pointer}
+.cancel-btn:disabled{opacity:.5;cursor:wait}
+.notice{padding:14px 18px;margin-bottom:20px}.success{background:#e7f1e9;color:#28734d}.error{background:#f5e8e5;color:#a33d35}
+.loading,.empty-state{text-align:center;padding:55px 20px}.empty-state{background:white;border:1px solid #e6dfd4}.empty-state h2{font-size:36px}
+.primary-link{display:inline-block;margin-top:12px;background:#142b43;color:white;padding:13px 20px}
+@media(max-width:700px){.page-hero{padding:55px 7%}.page-hero h1{font-size:40px}.reservation-meta{grid-template-columns:repeat(2,1fr)}.reservation-main{flex-direction:column}.reservation-card{padding:22px}}

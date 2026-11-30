@@ -1,0 +1,114 @@
+
+<section class="voyages-page">
+
+  <div class="voyages-hero">
+    <div class="hero-content">
+      <span class="eyebrow">EXPERIENCES AWAIT</span>
+
+      <h1>Journeys beyond <em>expectations.</em></h1>
+
+      <p>
+        Discover carefully selected journeys, explore remarkable places
+        and find your next unforgettable experience.
+      </p>
+    </div>
+  </div>
+
+  <div class="voyages-container">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">FIND YOUR NEXT JOURNEY</span>
+        <h2>Explore our voyages</h2>
+      </div>
+
+      <span class="voyage-count">
+        {{ voyages.length }} voyages
+      </span>
+    </div>
+
+    @if (loading) {
+      <div class="status-message">
+        Discovering available journeys...
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="status-message error">
+        {{ errorMessage }}
+        <button (click)="loadVoyages()">Try again</button>
+      </div>
+    }
+
+    <div class="voyages-grid">
+
+      @for (voyage of voyages; track voyage.id) {
+
+<article
+  class="voyage-card"
+  *ngFor="let voyage of voyages"
+  [routerLink]="['/voyages', voyage.id]"
+  style="cursor: pointer;"
+>
+          <div class="voyage-image">
+            <img
+              [src]="voyage.destination.image"
+              [alt]="voyage.destination.ville"
+            />
+
+            <span class="country-tag">
+              {{ voyage.destination.pays }}
+            </span>
+          </div>
+
+          <div class="voyage-info">
+
+            <span class="voyage-label">CURATED JOURNEY</span>
+
+            <h3>{{ voyage.titre }}</h3>
+
+            <p class="voyage-destination">
+              {{ voyage.destination.ville }},
+              {{ voyage.destination.pays }}
+            </p>
+
+            <div class="voyage-details">
+              <div>
+                <span>DEPARTURE</span>
+                <strong>{{ voyage.dateDepart }}</strong>
+              </div>
+
+              <div>
+                <span>RETURN</span>
+                <strong>{{ voyage.dateRetour }}</strong>
+              </div>
+            </div>
+
+            <div class="voyage-footer">
+              <div class="price">
+                <span>FROM</span>
+                <strong>{{ voyage.prix }} €</strong>
+              </div>
+
+              <span class="available-places">
+                {{ voyage.placesDisponibles }} places left
+              </span>
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+    @if (!loading && !errorMessage && voyages.length === 0) {
+      <div class="status-message">
+        No voyages available at the moment.
+      </div>
+    }
+
+  </div>
+
+</section>

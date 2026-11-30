@@ -1,0 +1,28 @@
+
+
+# Java / Spring Boot
+**/target/
+*.class
+*.jar
+*.war
+
+# Sensitive configuration
+**/application.properties
+**/application-*.properties
+**/.env
+**/.env.*
+
+# Angular
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db

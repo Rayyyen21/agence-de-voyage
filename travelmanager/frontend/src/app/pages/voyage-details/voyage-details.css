@@ -1,0 +1,258 @@
+
+.voyage-details-page {
+  min-height: 100vh;
+  background: #f5f1e9;
+  color: #142b43;
+}
+
+/* HERO */
+
+.voyage-hero {
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(12, 29, 46, 0.85), rgba(12, 29, 46, 0.2)),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800')
+    center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.back-button {
+  display: block;
+  margin-bottom: 65px;
+  padding: 11px 18px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  transition: 0.3s;
+}
+
+.back-button:hover {
+  background: white;
+  color: #142b43;
+}
+
+.eyebrow {
+  display: block;
+  color: #b58a61;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.voyage-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 78px);
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.voyage-hero p {
+  font-size: 17px;
+  color: #e6dfd4;
+}
+
+/* CONTENT */
+
+.voyage-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 80px 30px;
+}
+
+.voyage-intro {
+  margin-bottom: 35px;
+}
+
+.voyage-intro h2,
+.booking-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.voyage-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.info-card {
+  padding: 30px 24px;
+  background: white;
+  border: 1px solid #e6dfd4;
+}
+
+.info-card span {
+  color: #9a8068;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.info-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 500;
+  margin: 13px 0 0;
+}
+
+/* BOOKING */
+
+.booking-section {
+  margin-top: 65px;
+  padding: 45px;
+  background: white;
+  border: 1px solid #e6dfd4;
+}
+
+.booking-section h2 {
+  margin-bottom: 10px;
+}
+
+.booking-description {
+  color: #73777b;
+  margin-bottom: 30px;
+}
+
+.booking-form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.booking-field label {
+  display: block;
+  color: #9a8068;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.booking-field input {
+  width: 130px;
+  padding: 15px;
+  border: 1px solid #d8cbb8;
+  background: #f5f1e9;
+  color: #142b43;
+  font: inherit;
+  outline: none;
+}
+
+.booking-field input:focus {
+  border-color: #142b43;
+}
+
+.booking-button {
+  padding: 16px 28px;
+  border: 1px solid #142b43;
+  background: #142b43;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  transition: 0.3s;
+}
+
+.booking-button:hover:not(:disabled) {
+  background: #b58a61;
+  border-color: #b58a61;
+}
+
+.booking-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.booking-success {
+  color: #28734d;
+  margin-top: 22px;
+}
+
+.booking-error {
+  color: #a33d35;
+  margin-top: 22px;
+}
+
+.fully-booked {
+  color: #a33d35;
+  margin-top: 20px;
+}
+
+/* STATUS */
+
+.status-message {
+  padding: 60px 20px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.status-message.error {
+  color: #a33d35;
+}
+
+.status-message button {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 20px;
+  background: #142b43;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .voyage-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .voyage-hero {
+    min-height: 350px;
+    padding: 50px 7%;
+  }
+
+  .back-button {
+    margin-bottom: 45px;
+  }
+}
+
+@media (max-width: 550px) {
+  .voyage-content {
+    padding: 55px 18px;
+  }
+
+  .voyage-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-section {
+    padding: 28px 20px;
+  }
+
+  .booking-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .booking-field input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .booking-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,51 @@
+<section class="details-page">
+
+  <div *ngIf="loading" class="status-message">
+    Loading destination...
+  </div>
+
+  <div *ngIf="errorMessage" class="status-message error">
+    {{ errorMessage }}
+    <button (click)="goBack()">Back to destinations</button>
+  </div>
+
+  <ng-container *ngIf="destination as d">
+
+    <div class="details-hero">
+      <img [src]="d.image" [alt]="d.ville">
+
+      <div class="hero-overlay">
+        <button class="back-button" (click)="goBack()">
+          ← Back to destinations
+        </button>
+
+        <div class="hero-content">
+          <span class="eyebrow">{{ d.pays }}</span>
+          <h1>{{ d.ville }}</h1>
+          <p>Discover somewhere unforgettable.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-content">
+      <span class="eyebrow">YOUR NEXT JOURNEY</span>
+      <h2>About {{ d.ville }}</h2>
+      <p>{{ d.description }}</p>
+
+      <section class="country-facts" *ngIf="countryInfo as info">
+        <span class="eyebrow">COUNTRY GUIDE </span>
+        <h2>Know before you go</h2>
+        <div class="facts-grid">
+          <div class="fact" *ngIf="info.flag"><img [src]="info.flag" [alt]="info.name + ' flag'"></div>
+          <div class="fact"><small>CAPITAL</small><strong>{{ info.capital }}</strong></div>
+          <div class="fact"><small>REGION</small><strong>{{ info.region }}</strong></div>
+          <div class="fact"><small>POPULATION</small><strong>{{ info.population | number }}</strong></div>
+          <div class="fact"><small>CURRENCY</small><strong>{{ info.currency }} {{ info.symbol }}</strong></div>
+        </div>
+      </section>
+      <p class="country-error" *ngIf="countryInfoError">{{ countryInfoError }}</p>
+    </div>
+
+  </ng-container>
+
+</section>

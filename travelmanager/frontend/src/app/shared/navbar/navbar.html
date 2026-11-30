@@ -1,0 +1,27 @@
+<header class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="logo">
+      TRAVEL<span>MANAGER.</span>
+      <small>DISCOVER THE WORLD</small>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/destinations" routerLinkActive="active">Destinations</a>
+      <a routerLink="/voyages" routerLinkActive="active">Voyages</a>
+      <a *ngIf="auth.isLoggedIn() && !auth.isAdmin()" routerLink="/client-dashboard" routerLinkActive="active">My account</a>
+      <a *ngIf="auth.isLoggedIn() && auth.isAdmin()" routerLink="/admin-dashboard" routerLinkActive="active">Administration</a>
+      <a *ngIf="auth.isLoggedIn() && !auth.isAdmin()" routerLink="/reservations" routerLinkActive="active">Reservations</a>
+    </nav>
+
+    <div class="nav-actions">
+      <ng-container *ngIf="!auth.isLoggedIn(); else loggedIn">
+        <a routerLink="/login" class="login-link">Login</a>
+        <a routerLink="/register" class="register-btn">Get started</a>
+      </ng-container>
+      <ng-template #loggedIn>
+        <button type="button" class="login-link logout-link" (click)="logout()">Log out</button>
+      </ng-template>
+    </div>
+  </div>
+</header>

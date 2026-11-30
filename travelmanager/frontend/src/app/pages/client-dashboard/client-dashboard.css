@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap');
+:host{display:block;background:#f5f1e9;color:#142b43;min-height:80vh;font-family:'DM Sans',sans-serif}
+.dashboard-hero{background:#142b43;color:white;padding:65px max(7%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}
+.eyebrow{display:block;color:#b58a61;font-size:10px;letter-spacing:2px;font-weight:600;margin-bottom:10px}
+.dashboard-hero h1{font:500 clamp(36px,5vw,54px) 'Cormorant Garamond',serif;margin:0 0 10px}.dashboard-hero h1 em{color:#d8cbb8}.dashboard-hero p{color:#e3ded6}
+.logout-btn{background:transparent;color:white;border:1px solid #a9b1b8;padding:12px 20px;cursor:pointer}
+.dashboard-content{max-width:1120px;margin:auto;padding:45px 24px 85px}
+.profile-card{display:flex;align-items:center;gap:20px;background:white;padding:25px;border:1px solid #e6dfd4}
+.avatar{width:60px;height:60px;background:#142b43;color:#fff;display:grid;place-items:center;border-radius:50%;font:26px 'Cormorant Garamond',serif}
+.profile-card h2{font:500 28px 'Cormorant Garamond',serif;margin:0}.profile-card p{margin:4px 0 0;color:#777}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 55px}
+.stat-card{background:white;border:1px solid #e6dfd4;padding:22px}.stat-card span,.booking-row small{display:block;color:#9a8068;font-size:10px;letter-spacing:1.3px;margin-bottom:9px}.stat-card strong{font:36px 'Cormorant Garamond',serif}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.section-title h2{font:500 36px 'Cormorant Garamond',serif;margin:0}.section-title a,.quick-links a{color:#9a704d;font-size:13px}
+.booking-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:center;gap:15px;background:white;border:1px solid #e6dfd4;padding:20px;margin-bottom:10px}
+.booking-row h3{font:500 23px 'Cormorant Garamond',serif;margin:0}.booking-row p{color:#777;margin:4px 0 0}.booking-row strong{font-size:13px;font-weight:500}
+.booking-status{background:#e7f1e9;color:#28734d;padding:7px 10px;font-size:10px}.booking-status.cancelled{background:#f5e8e5;color:#a33d35}
+.empty-state{background:white;padding:35px;text-align:center;border:1px solid #e6dfd4}.empty-state h3{font:28px 'Cormorant Garamond',serif}.primary-link{display:inline-block;background:#142b43;color:white;padding:12px 18px}
+.quick-links{display:flex;flex-wrap:wrap;gap:25px;margin-top:35px}.message{padding:20px}.error{color:#a33d35}
+@media(max-width:700px){.dashboard-hero{padding:45px 7%;align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr}.section-title{align-items:flex-start;gap:12px;flex-direction:column}.booking-row{grid-template-columns:1fr 1fr}.booking-row>div:first-child{grid-column:1/-1}}

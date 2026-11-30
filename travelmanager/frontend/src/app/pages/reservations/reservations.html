@@ -1,0 +1,45 @@
+<section class="page-shell">
+  <div class="page-hero">
+    <span class="eyebrow">YOUR TRAVEL PLANS</span>
+    <h1>My <em>reservations.</em></h1>
+    <p>Keep track of your upcoming journeys and manage your bookings.</p>
+  </div>
+
+  <div class="content-wrap">
+    <div class="notice success" *ngIf="successMessage">{{ successMessage }}</div>
+    <div class="notice error" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <div class="loading" *ngIf="loading">Loading your reservations...</div>
+
+    <div class="empty-state" *ngIf="!loading && !errorMessage && reservations.length === 0">
+      <h2>No reservations yet</h2>
+      <p>Your next adventure is waiting to be discovered.</p>
+      <a routerLink="/voyages" class="primary-link">Explore voyages</a>
+    </div>
+
+    <div class="reservation-list" *ngIf="!loading && reservations.length">
+      <article class="reservation-card" *ngFor="let r of reservations">
+        <div class="reservation-main">
+          <div>
+            <span class="eyebrow">BOOKING #{{ r.id }}</span>
+            <h2>{{ r.voyage?.titre || 'Travel reservation' }}</h2>
+            <p>{{ r.voyage?.destination?.ville }}, {{ r.voyage?.destination?.pays }}</p>
+          </div>
+          <span class="status" [class.cancelled]="r.statut === 'ANNULEE'">
+            {{ r.statut }}
+          </span>
+        </div>
+        <div class="reservation-meta">
+          <div><small>BOOKED ON</small><strong>{{ r.dateReservation | date:'dd MMM yyyy' }}</strong></div>
+          <div><small>TRAVELLERS</small><strong>{{ r.nombrePersonnes }}</strong></div>
+          <div><small>DEPARTURE</small><strong>{{ r.voyage?.dateDepart | date:'dd MMM yyyy' }}</strong></div>
+          <div><small>PRICE / PERSON</small><strong>{{ r.voyage?.prix }} €</strong></div>
+        </div>
+        <div class="reservation-actions" *ngIf="r.statut !== 'ANNULEE'">
+          <button class="cancel-btn" (click)="cancelReservation(r.id)" [disabled]="cancellingId === r.id">
+            {{ cancellingId === r.id ? 'Cancelling...' : 'Cancel reservation' }}
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+<section class="register-page">
+
+  <div class="register-image">
+    <div class="image-overlay"></div>
+
+    <div class="image-content">
+      <span>YOUR JOURNEY BEGINS</span>
+
+      <h1>Discover more.<br>Experience<br><em>everything.</em></h1>
+
+      <p>
+        Create your account and start exploring
+        remarkable destinations around the world.
+      </p>
+
+      <div class="image-caption">
+        DISCOVER · EXPLORE · EXPERIENCE
+      </div>
+    </div>
+  </div>
+
+  <div class="register-form-side">
+
+    <div class="register-form-container">
+
+      <span class="section-label">JOIN OUR COMMUNITY</span>
+
+      <h2>Create your account.</h2>
+
+      <p class="form-description">
+        Fill in your details to start your next adventure.
+      </p>
+
+      <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+
+        <div class="name-fields">
+
+          <div class="form-group">
+            <label for="nom">Last name</label>
+            <input
+              type="text"
+              id="nom"
+              name="nom"
+              class="form-control"
+              placeholder="Your last name"
+              [(ngModel)]="nom"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="prenom">First name</label>
+            <input
+              type="text"
+              id="prenom"
+              name="prenom"
+              class="form-control"
+              placeholder="Your first name"
+              [(ngModel)]="prenom"
+              required>
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="example@email.com"
+            [(ngModel)]="email"
+            required
+            email>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Create a password"
+            [(ngModel)]="motDePasse"
+            required
+            minlength="6">
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            class="form-control"
+            placeholder="Repeat your password"
+            [(ngModel)]="confirmPassword"
+            required>
+        </div>
+
+        @if (errorMessage) {
+          <p class="form-error">{{ errorMessage }}</p>
+        }
+
+        @if (successMessage) {
+          <p class="form-success">{{ successMessage }}</p>
+        }
+
+        <label class="terms-option">
+          <input type="checkbox" required>
+          <span>I agree to the terms and conditions.</span>
+        </label>
+
+        <button
+          type="submit"
+          class="register-button"
+          [disabled]="registerForm.invalid || loading">
+
+          {{ loading ? 'Creating account...' : 'Create account' }}
+          <span>↗</span>
+
+        </button>
+
+      </form>
+
+      <div class="login-prompt">
+        Already have an account?
+        <a routerLink="/login">Sign in</a>
+      </div>
+
+      <div class="back-home">
+        <a routerLink="/">← Back to homepage</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

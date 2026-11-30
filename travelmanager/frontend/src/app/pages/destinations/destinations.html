@@ -1,0 +1,83 @@
+
+<section class="destinations-page">
+
+  <div class="destinations-hero">
+    <div class="hero-content">
+      <span class="eyebrow">EXPLORE THE WORLD</span>
+      <h1>Discover your next <em>destination.</em></h1>
+      <p>
+        From unforgettable cities to hidden gems, find the perfect
+        destination for your next journey.
+      </p>
+    </div>
+  </div>
+
+  <div class="destinations-container">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">CURATED FOR YOU</span>
+        <h2>Places worth discovering</h2>
+      </div>
+
+      <span class="destination-count">
+        {{ destinations.length }} destinations
+      </span>
+    </div>
+
+    <div *ngIf="loading" class="status-message">
+      Discovering destinations...
+    </div>
+
+    <div *ngIf="errorMessage" class="status-message error">
+      {{ errorMessage }}
+      <button (click)="loadDestinations()">Try again</button>
+    </div>
+
+    <div class="destinations-grid">
+
+      <article
+  class="destination-card"
+  *ngFor="let destination of destinations"
+  [routerLink]="['/destinations', destination.id]"
+  style="cursor: pointer;"
+>
+
+        <div class="destination-image">
+          <img
+            [src]="destination.image"
+            [alt]="destination.ville"
+          />
+
+          <span class="country-tag">
+            {{ destination.pays }}
+          </span>
+        </div>
+
+        <div class="destination-info">
+          <span class="destination-label">DISCOVER</span>
+
+          <h3>{{ destination.ville }}</h3>
+
+          <p>{{ destination.description }}</p>
+
+          <div class="card-footer">
+            <span>Explore destination</span>
+            <span class="arrow">↗</span>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+
+    <div
+      *ngIf="!loading && !errorMessage && destinations.length === 0"
+      class="status-message"
+    >
+      No destinations available yet.
+    </div>
+
+  </div>
+
+</section>

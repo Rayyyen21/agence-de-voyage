@@ -1,0 +1,89 @@
+<section class="admin-page">
+  <header class="admin-hero">
+    <div><span class="eyebrow">TRAVELMANAGER CONTROL CENTER</span><h1>Admin <em>dashboard.</em></h1><p>Manage your travel catalogue, customers and bookings.</p></div>
+    <button class="logout-btn" (click)="logout()">Log out</button>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <button [class.active]="activeTab === 'overview'" (click)="setTab('overview')">Overview</button>
+      <button [class.active]="activeTab === 'destinations'" (click)="setTab('destinations')">Destinations</button>
+      <button [class.active]="activeTab === 'voyages'" (click)="setTab('voyages')">Voyages</button>
+      <button [class.active]="activeTab === 'clients'" (click)="setTab('clients')">Clients</button>
+      <button [class.active]="activeTab === 'reservations'" (click)="setTab('reservations')">Reservations</button>
+    </aside>
+
+    <main class="admin-main">
+      <p class="notice success" *ngIf="message">{{ message }}</p>
+      <p class="notice error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <p class="loading" *ngIf="loading">Loading dashboard data...</p>
+
+      <ng-container *ngIf="activeTab === 'overview'">
+        <div class="section-heading"><span class="eyebrow">AT A GLANCE</span><h2>Overview</h2></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>DESTINATIONS</span><strong>{{ destinations.length }}</strong></article>
+          <article class="stat-card"><span>VOYAGES</span><strong>{{ voyages.length }}</strong></article>
+          <article class="stat-card"><span>CLIENTS</span><strong>{{ clients.length }}</strong></article>
+          <article class="stat-card"><span>RESERVATIONS</span><strong>{{ reservations.length }}</strong></article>
+        </div>
+        <div class="quick-actions">
+          <button (click)="setTab('destinations')">Manage destinations ↗</button>
+          <button (click)="setTab('voyages')">Manage voyages ↗</button>
+          <button (click)="setTab('reservations')">Review bookings ↗</button>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="activeTab === 'destinations'">
+        <div class="section-heading"><span class="eyebrow">CATALOGUE MANAGEMENT</span><h2>Destinations</h2></div>
+        <form class="admin-form" (ngSubmit)="saveDestination()">
+          <h3>{{ editingDestinationId === null ? 'Add a destination' : 'Edit destination' }}</h3>
+          <div class="form-grid">
+            <label>Country<input name="pays" [(ngModel)]="destinationForm.pays" required></label>
+            <label>City<input name="ville" [(ngModel)]="destinationForm.ville" required></label>
+            <label class="wide">Image URL<input name="image" [(ngModel)]="destinationForm.image" placeholder="https://..." required></label>
+            <label class="wide">Description<textarea name="description" [(ngModel)]="destinationForm.description" rows="3" required></textarea></label>
+          </div>
+          <div class="form-actions"><button class="primary-btn" type="submit">{{ editingDestinationId === null ? 'Add destination' : 'Save changes' }}</button><button class="secondary-btn" type="button" (click)="resetDestinationForm()">Clear</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>City</th><th>Country</th><th>Actions</th></tr></thead><tbody>
+          <tr *ngFor="let d of destinations"><td>{{ d.ville }}</td><td>{{ d.pays }}</td><td class="actions"><button (click)="editDestination(d)">Edit</button><button class="danger-btn" (click)="deleteDestination(d.id)">Delete</button></td></tr>
+        </tbody></table></div>
+      </ng-container>
+
+      <ng-container *ngIf="activeTab === 'voyages'">
+        <div class="section-heading"><span class="eyebrow">TRAVEL OFFERS</span><h2>Voyages</h2></div>
+        <form class="admin-form" (ngSubmit)="saveVoyage()">
+          <h3>{{ editingVoyageId === null ? 'Create a voyage' : 'Edit voyage' }}</h3>
+          <div class="form-grid">
+            <label class="wide">Title<input name="titre" [(ngModel)]="voyageForm.titre" required></label>
+            <label>Price (€)<input name="prix" type="number" min="0" [(ngModel)]="voyageForm.prix" required></label>
+            <label>Available places<input name="placesDisponibles" type="number" min="0" [(ngModel)]="voyageForm.placesDisponibles" required></label>
+            <label>Departure date<input name="dateDepart" type="date" [(ngModel)]="voyageForm.dateDepart" required></label>
+            <label>Return date<input name="dateRetour" type="date" [(ngModel)]="voyageForm.dateRetour" required></label>
+            <label class="wide">Destination<select name="destination" [(ngModel)]="voyageForm.destination.id" required><option [ngValue]="0" disabled>Select destination</option><option *ngFor="let d of destinations" [ngValue]="d.id">{{ d.ville }}, {{ d.pays }}</option></select></label>
+          </div>
+          <div class="form-actions"><button class="primary-btn" type="submit">{{ editingVoyageId === null ? 'Create voyage' : 'Save changes' }}</button><button class="secondary-btn" type="button" (click)="resetVoyageForm()">Clear</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Voyage</th><th>Destination</th><th>Price</th><th>Places</th><th>Actions</th></tr></thead><tbody>
+          <tr *ngFor="let v of voyages"><td>{{ v.titre }}</td><td>{{ v.destination?.ville }}</td><td>{{ v.prix }} €</td><td>{{ v.placesDisponibles }}</td><td class="actions"><button (click)="editVoyage(v)">Edit</button><button class="danger-btn" (click)="deleteVoyage(v.id)">Delete</button></td></tr>
+        </tbody></table></div>
+      </ng-container>
+
+      <ng-container *ngIf="activeTab === 'clients'">
+        <div class="section-heading"><span class="eyebrow">CUSTOMER DIRECTORY</span><h2>Clients</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Actions</th></tr></thead><tbody>
+          <tr *ngFor="let c of clients"><td>{{ c.prenom }} {{ c.nom }}</td><td>{{ c.email }}</td><td><button class="danger-btn" (click)="deleteClient(c.id)">Delete</button></td></tr>
+        </tbody></table></div>
+        <p class="muted" *ngIf="clients.length === 0">No clients found.</p>
+      </ng-container>
+
+      <ng-container *ngIf="activeTab === 'reservations'">
+        <div class="section-heading"><span class="eyebrow">BOOKING MANAGEMENT</span><h2>Reservations</h2></div>
+        <div class="table-wrap"><table><thead><tr><th>Client</th><th>Voyage</th><th>People</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>
+          <tr *ngFor="let r of reservations"><td>{{ r.client?.prenom }} {{ r.client?.nom }}</td><td>{{ r.voyage?.titre }}</td><td>{{ r.nombrePersonnes }}</td><td>{{ r.dateReservation }}</td><td>{{ r.statut }}</td><td><button *ngIf="r.statut !== 'ANNULEE'" class="danger-btn" (click)="cancelReservation(r.id)">Cancel</button></td></tr>
+        </tbody></table></div>
+        <p class="muted" *ngIf="reservations.length === 0">No reservations found.</p>
+      </ng-container>
+    </main>
+  </div>
+</section>

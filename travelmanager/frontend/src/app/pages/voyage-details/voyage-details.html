@@ -1,0 +1,111 @@
+
+<section class="voyage-details-page">
+
+  <div *ngIf="loading" class="status-message">
+    Loading your journey...
+  </div>
+
+  <div *ngIf="errorMessage" class="status-message error">
+    {{ errorMessage }}
+    <button (click)="goBack()">Back to voyages</button>
+  </div>
+
+  <ng-container *ngIf="voyage as v">
+
+    <div class="voyage-hero">
+      <div class="hero-content">
+        <button class="back-button" (click)="goBack()">
+          ← Back to voyages
+        </button>
+
+        <span class="eyebrow">YOUR NEXT ADVENTURE</span>
+        <h1>{{ v.titre }}</h1>
+        <p>{{ v.destination?.ville }}, {{ v.destination?.pays }}</p>
+      </div>
+    </div>
+
+    <div class="voyage-content">
+
+      <div class="voyage-intro">
+        <span class="eyebrow">TRAVEL DETAILS</span>
+        <h2>Everything you need to know</h2>
+      </div>
+
+      <div class="voyage-info-grid">
+
+        <div class="info-card">
+          <span>PRICE</span>
+          <h3>{{ v.prix }} €</h3>
+        </div>
+
+        <div class="info-card">
+          <span>DEPARTURE</span>
+          <h3>{{ v.dateDepart | date:'dd MMM yyyy' }}</h3>
+        </div>
+
+        <div class="info-card">
+          <span>RETURN</span>
+          <h3>{{ v.dateRetour | date:'dd MMM yyyy' }}</h3>
+        </div>
+
+        <div class="info-card">
+          <span>AVAILABLE PLACES</span>
+          <h3>{{ v.placesDisponibles }}</h3>
+        </div>
+
+      </div>
+
+      <!-- BOOKING SECTION -->
+      <div class="booking-section">
+
+        <span class="eyebrow">RESERVE YOUR PLACE</span>
+        <h2>Ready to go?</h2>
+        <p class="booking-description">
+          Secure your place and get ready for your next adventure.
+        </p>
+
+        <div *ngIf="v.placesDisponibles > 0" class="booking-form">
+
+          <div class="booking-field">
+            <label for="people">NUMBER OF PEOPLE</label>
+
+            <input
+              id="people"
+              type="number"
+              min="1"
+              [max]="v.placesDisponibles"
+              [(ngModel)]="nombrePersonnes"
+            />
+          </div>
+
+          <button
+            class="booking-button"
+            (click)="bookVoyage()"
+            [disabled]="bookingLoading ||
+              nombrePersonnes < 1 ||
+              nombrePersonnes > v.placesDisponibles"
+          >
+            {{ bookingLoading ? 'Booking...' : 'Confirm reservation' }}
+          </button>
+
+        </div>
+
+        <p class="booking-success" *ngIf="bookingMessage">
+          {{ bookingMessage }}
+        </p>
+
+        <p class="booking-error" *ngIf="bookingError">
+          {{ bookingError }}
+        </p>
+
+        <p *ngIf="v.placesDisponibles === 0" class="fully-booked">
+          This voyage is fully booked.
+        </p>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</section>

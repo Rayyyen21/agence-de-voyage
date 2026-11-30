@@ -1,0 +1,49 @@
+<section class="dashboard">
+  <div class="dashboard-hero">
+    <div>
+      <span class="eyebrow">YOUR PERSONAL SPACE</span>
+      <h1>Welcome back, <em>{{ user?.prenom || 'traveller' }}.</em></h1>
+      <p>Everything you need for your next journey, in one place.</p>
+    </div>
+    <button class="logout-btn" (click)="logout()">Log out</button>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="profile-card">
+      <div class="avatar">{{ (user?.prenom || 'T').charAt(0) }}{{ (user?.nom || '').charAt(0) }}</div>
+      <div><span class="eyebrow">YOUR ACCOUNT</span><h2>{{ user?.prenom }} {{ user?.nom }}</h2><p>{{ user?.email }}</p></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card"><span>TOTAL BOOKINGS</span><strong>{{ reservations.length }}</strong></div>
+      <div class="stat-card"><span>ACTIVE BOOKINGS</span><strong>{{ activeReservations }}</strong></div>
+      <div class="stat-card"><span>CANCELLED</span><strong>{{ reservations.length - activeReservations }}</strong></div>
+    </div>
+
+    <div class="section-title">
+      <div><span class="eyebrow">YOUR JOURNEYS</span><h2>Recent reservations</h2></div>
+      <a routerLink="/reservations">View all reservations ↗</a>
+    </div>
+
+    <p class="message" *ngIf="loading">Loading your bookings...</p>
+    <p class="message error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="booking-row" *ngFor="let r of reservations.slice(0, 3)">
+      <div><h3>{{ r.voyage?.titre || 'Travel reservation' }}</h3><p>{{ r.voyage?.destination?.ville }}, {{ r.voyage?.destination?.pays }}</p></div>
+      <div><small>DATE</small><strong>{{ r.dateReservation | date:'dd MMM yyyy' }}</strong></div>
+      <div><small>TRAVELLERS</small><strong>{{ r.nombrePersonnes }}</strong></div>
+      <span class="booking-status" [class.cancelled]="r.statut === 'ANNULEE'">{{ r.statut }}</span>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && !errorMessage && reservations.length === 0">
+      <h3>Your travel story starts here.</h3><p>You have no reservations yet.</p>
+      <a routerLink="/voyages" class="primary-link">Discover voyages</a>
+    </div>
+
+    <div class="quick-links">
+      <a routerLink="/destinations">Explore destinations ↗</a>
+      <a routerLink="/voyages">Browse voyages ↗</a>
+      <a routerLink="/reservations">Manage reservations ↗</a>
+    </div>
+  </div>
+</section>
